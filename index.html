@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Galeria</title>
+  <style>
+    body {
+      background-color: #1a120b;
+      color: #a67c52;
+      font-family: monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      border: 1px solid #a67c52;
+      padding: 30px;
+      border-radius: 10px;
+      background-color: #0f0a06;
+    }
+
+    input {
+      padding: 10px;
+      width: 300px;
+      margin-top: 10px;
+      background: #1a120b;
+      border: 1px solid #a67c52;
+      color: #a67c52;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #6b4f3b;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    button:hover {
+      background: #8a674f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>[ Galeria ]</h2>
+    <p>Insira a senha:</p>
+
+    <input type="text" id="senhaInput" placeholder="Inserir...">
+    <br>
+    <button onclick="verificar()">ENVIAR</button>
+
+    <p id="resposta"></p>
+    <div id="linkBox"></div>
+  </div>
+
+  <script>
+    function verificar() {
+      let senha = document.getElementById("senhaInput").value;
+      let resposta = document.getElementById("resposta");
+      let linkBox = document.getElementById("linkBox");
+
+      // senha correta
+      if (senha === "Camila_Loure2010") {
+        resposta.innerHTML = "Acesso concedido.";
+
+        linkBox.innerHTML = `
+          <p>Copie o link:</p>
+          <input type="text" value="https://youtube.com/playlist?list=PLTWOdYf35A2KTFNHwSeZMPSQxAefC53ny&si=uDh1Dm-duRT_G0us" id="linkFinal" readonly>
+          <br>
+          <button onclick="copiar()">Copiar</button>
+        `;
+      }
+
+      // variante misteriosa
+      else if (senha === "Angel") {
+        alert("Apenas sobrou o Vazio.");
+
+        setTimeout(() => {
+          resposta.innerHTML = "Senha inválida.";
+          linkBox.innerHTML = "";
+        }, 1000);
+      }
+
+      // erro normal
+      else {
+        resposta.innerHTML = "Senha inválida.";
+        linkBox.innerHTML = "";
+      }
+    }
+
+    function copiar() {
+      let link = document.getElementById("linkFinal");
+      link.select();
+      document.execCommand("copy");
+      alert("Link copiado!");
+    }
+  </script>
+</body>
+</html>
+
