@@ -44,9 +44,25 @@
     button:hover {
       background: #8a674f;
     }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #0f0a06;
+      border: 2px solid #a67c52;
+      padding: 20px;
+      color: #a67c52;
+      font-family: monospace;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 0 10px #000;
+    }
   </style>
 </head>
 <body>
+
   <div class="container">
     <h2>[ Galeria ]</h2>
     <p>Insira a senha:</p>
@@ -57,6 +73,10 @@
 
     <p id="resposta"></p>
     <div id="linkBox"></div>
+  </div>
+
+  <div id="popup" class="popup">
+    Apenas sobrou o Vazio.
   </div>
 
   <script>
@@ -79,12 +99,14 @@
 
       // variante misteriosa
       else if (senha === "Angel") {
-        alert("Apenas sobrou o Vazio.");
+        let popup = document.getElementById("popup");
+        popup.style.display = "block";
 
         setTimeout(() => {
+          popup.style.display = "none";
           resposta.innerHTML = "Senha inválida.";
           linkBox.innerHTML = "";
-        }, 1000);
+        }, 3000);
       }
 
       // erro normal
@@ -101,6 +123,6 @@
       alert("Link copiado!");
     }
   </script>
+
 </body>
 </html>
-
